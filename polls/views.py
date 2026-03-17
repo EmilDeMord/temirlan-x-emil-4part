@@ -4,6 +4,7 @@ from django.shortcuts import get_object_or_404, render
 from django.urls import reverse
 from django.utils import timezone
 from django.views import generic
+import json
 
 from .models import Choice, Question
 
@@ -35,6 +36,16 @@ class ResultsView(generic.DetailView):
     model = Question
     template_name = "polls/results.html"
 
+def register(request):
+    if request.method == "POST":
+        data = json.loads(request.body)
+        username = data.get("username")
+        password = data.get("password")
+        # Here you would typically create a new user in the database
+        # For demonstration, we just return a success message
+        return HttpResponseRedirect(reverse("polls:index"))
+
+    return render(request, "polls/register.html")
 
 def vote(request, question_id):
     question = get_object_or_404(Question, pk=question_id)
